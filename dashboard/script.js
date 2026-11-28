@@ -1,7 +1,7 @@
 // MQTT broker connection
 const broker = "wss://broker.hivemq.com:8884/mqtt";
 
-// MQTT topic used by the ESP32
+// MQTT topic used by ESP32
 const topic = "amrita/ece/project03/temperature";
 
 // Connect to MQTT broker
@@ -24,34 +24,20 @@ client.on("connect", function () {
     statusElement.textContent = "Connected";
     statusElement.style.color = "green";
 
-    client.subscribe(topic, function (error) {
-        if (error) {
-            console.log("Subscription failed:", error);
-        } else {
-            console.log("Subscribed to:", topic);
-        }
-    });
+    client.subscribe(topic);
 });
 
 // Receive sensor readings
 client.on("message", function (receivedTopic, message) {
-
     try {
         const data = JSON.parse(message.toString());
 
-        temperatureElement.textContent =
-            data.temperature + " °C";
-
-        humidityElement.textContent =
-            data.humidity + " %";
-
+        temperatureElement.textContent = data.temperature + " °C";
+        humidityElement.textContent = data.humidity + " %";
         readingIdElement.textContent = data.id;
-
-        updatedElement.textContent =
-            new Date().toLocaleString();
+        updatedElement.textContent = new Date().toLocaleString();
 
         console.log("Received:", data);
-
     } catch (error) {
         console.log("Invalid sensor data:", error);
     }
