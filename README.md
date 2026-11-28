@@ -94,3 +94,7 @@ Testing included:
 ## 11. Conclusion
 
 This project demonstrates a complete IoT data flow from sensor measurement to a human-readable web dashboard using ESP32, Wi-Fi and MQTT.
+## 12. Live Dashboard
+The Smart Environmental Monitoring dashboard can be accessed here:
+
+[Open Live Dashboard](https://manusridevi22-sys.github.io/ESP32-IoT-Capstone/dashboard/)
